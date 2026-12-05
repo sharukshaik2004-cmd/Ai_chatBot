@@ -7,22 +7,28 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f4f8;
+    background-color: #eef2f7;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     min-height: 100vh;
 }
 
-/* Main chatbot container */
+/* Main container */
 .container {
     width: 450px;
     height: 600px;
+
     background-color: white;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
     display: flex;
     flex-direction: column;
+
     overflow: hidden;
 }
 
@@ -30,39 +36,47 @@ body {
 .header {
     background-color: #2563eb;
     color: white;
-    padding: 20px;
+
+    padding: 22px;
     text-align: center;
 }
 
 .header h1 {
-    font-size: 24px;
+    font-size: 25px;
 }
 
 .header p {
-    font-size: 13px;
-    margin-top: 5px;
+    margin-top: 8px;
+    font-size: 14px;
 }
 
-/* Chat messages area */
+/* Chat area */
 #chat-box {
     flex: 1;
-    padding: 15px;
+    padding: 18px;
     overflow-y: auto;
 }
 
-/* Common message style */
+/* Common message */
 .message {
-    padding: 12px;
-    margin-bottom: 12px;
-    border-radius: 10px;
     max-width: 85%;
+    padding: 12px 15px;
+
+    margin-bottom: 15px;
+    border-radius: 12px;
+
+    font-size: 15px;
     line-height: 1.5;
-    word-wrap: break-word;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* User message */
 .user-message {
     background-color: #dbeafe;
+    color: #1e3a8a;
+
     margin-left: auto;
     text-align: right;
 }
@@ -70,24 +84,32 @@ body {
 /* AI message */
 .ai-message {
     background-color: #e5e7eb;
+    color: #111827;
+
     margin-right: auto;
 }
 
 /* Input area */
 .input-area {
     display: flex;
+    gap: 10px;
+
     padding: 15px;
     border-top: 1px solid #ddd;
-    gap: 10px;
 }
 
+/* Text input */
 #message {
     flex: 1;
+    min-width: 0;
+
     padding: 12px;
+    font-size: 14px;
+
     border: 1px solid #ccc;
     border-radius: 8px;
+
     outline: none;
-    font-size: 14px;
 }
 
 #message:focus {
@@ -96,20 +118,28 @@ body {
 
 /* Send button */
 button {
+    padding: 12px 20px;
+
     background-color: #2563eb;
     color: white;
+
     border: none;
-    padding: 12px 18px;
     border-radius: 8px;
-    cursor: pointer;
+
     font-size: 14px;
+    cursor: pointer;
 }
 
 button:hover {
     background-color: #1d4ed8;
 }
 
-/* Mobile responsive */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile view */
 @media (max-width: 500px) {
     .container {
         width: 95%;

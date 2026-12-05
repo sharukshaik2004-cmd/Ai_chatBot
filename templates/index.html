@@ -1,19 +1,58 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My AI Chatbot</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
-    <h1>Welcome to My AI Chatbot</h1>
 
-    <div id="chat-box"></div>
+    <div class="container">
 
-    <input type="text" id="user-input" placeholder="Ask something...">
-    <button onclick="sendMessage()">Send</button>
+        <!-- Header -->
+        <div class="header">
+            <h1>My AI Chatbot</h1>
+            <p>Your Personal AI Assistant</p>
+        </div>
 
-    <script src="/static/script.js"></script>
+        <!-- Chat Messages -->
+        <div id="chat-box">
+
+            <div class="message ai-message">
+                Hello! Welcome to my AI chatbot.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <!-- Message Input -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+
+            <button id="send-button" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Connect JavaScript -->
+    <script src="/static/js/script.js"></script>
+
 </body>
+
 </html>

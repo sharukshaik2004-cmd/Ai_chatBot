@@ -1,21 +1,32 @@
 
+const chatBox = document.getElementById("chat-box");
+const messageInput = document.getElementById("message");
+const sendButton = document.getElementById("send-button");
+
+function addMessage(message, className) {
+    const div = document.createElement("div");
+
+    div.classList.add("message", className);
+    div.textContent = message;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
 async function sendMessage() {
+    const message = messageInput.value.trim();
 
-    const input = document.getElementById("user-input");
-    const chatBox = document.getElementById("chat-box");
+    if (message === "") {
+        return;
+    }
 
-    const message = input.value.trim();
+    addMessage(message, "user-message");
 
-    if (!message) return;
-
-    const user = document.createElement("p");
-    user.textContent = "You: " + message;
-    chatBox.appendChild(user);
-
-    input.value = "";
+    messageInput.value = "";
+    sendButton.disabled = true;
+    sendButton.textContent = "Wait...";
 
     try {
-
         const response = await fetch("/chat", {
             method: "POST",
             headers: {
@@ -32,16 +43,20 @@ async function sendMessage() {
             throw new Error(data.detail || "Request failed");
         }
 
-        const bot = document.createElement("p");
-        bot.textContent = "AI: " + data.response;
-
-        chatBox.appendChild(bot);
+        addMessage(data.reply, "ai-message");
 
     } catch (error) {
+        addMessage("Error: " + error.message, "ai-message");
 
-        const errorMessage = document.createElement("p");
-        errorMessage.textContent = "Error: " + error.message;
-
-        chatBox.appendChild(errorMessage);
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send";
+        messageInput.focus();
     }
 }
+
+messageInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
